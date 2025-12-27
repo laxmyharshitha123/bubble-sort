@@ -1,0 +1,40 @@
+## bubble sort : it means it can push the maximum element to the last . it is the reverse of selection sort.it can swap by using adjacent numbers.we have to compare the adjacent numbers.
+time complexity : worst case : o(n*n)
+                  average case : o(n*n)
+                  best case : o(n)
+because if we have the sorted array list so we dont need to  swapping so thats why the swaps is happen so thats why it break at n-1 so it has the complexity o(n).
+steps 
+step 1 : we compare the adjacnet 
+step 2 : we compare the next numbers 
+step 3 : we compare the remaining numbers 
+step 4 : we compare the remaining numbers 
+step 5 : last comparision 
+code : public class BubbleSort {
+
+    static void bubbleSort(int[] arr, int n) {
+        for (int i = n - 1; i > 0; i--) {
+            boolean swapped = false;
+
+            for (int j = 0; j < i-1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            // optimization for sorted array
+            if (!swapped) break;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {5, 1, 4, 2, 8};
+        bubbleSort(arr, arr.length);
+
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+    }
+}
